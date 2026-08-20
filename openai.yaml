@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Marketing Budget"
+  short_description: "Create auditable budgets from two project documents"
+  default_prompt: "Use $build-project-marketing-budget to turn the attached project introduction and requirements into an auditable marketing budget and concise executive report."

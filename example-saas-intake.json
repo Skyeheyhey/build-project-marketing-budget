@@ -1,0 +1,74 @@
+{
+  "schema_version": "2.0",
+  "project": {
+    "id": "northstar-saas-sample",
+    "name": "Northstar B2B SaaS Growth Plan",
+    "archetype": "saas_b2b",
+    "description": "Enterprise workflow SaaS entering a new region.",
+    "requirements_summary": "Acquire 100 new annual-contract customers in twelve months.",
+    "stage": "scale",
+    "period": {"start": "2027-01-01", "end": "2027-12-31"},
+    "currency": "USD",
+    "markets": ["North America"],
+    "brand": {"primary_color": "#2948C7", "accent_color": "#A8E6CF", "report_name": "Northstar Growth Budget Decision Brief"},
+    "source_documents": [
+      {"role": "project_introduction", "path": "fixtures/saas_b2b/project-introduction.md"},
+      {"role": "requirements", "path": "fixtures/saas_b2b/project-requirements.md"}
+    ]
+  },
+  "objective": {
+    "primary_metric": "new_customers",
+    "target_value": 100,
+    "unit": "customers",
+    "value_per_outcome": 12000,
+    "baseline_value": 40,
+    "claim_id": "SAAS-001"
+  },
+  "funnel": {
+    "outcome_stage_id": "customers",
+    "stages": [
+      {"id": "leads", "name": "Leads", "order": 1, "conversion_to_next": 0.4, "status": "assumed", "claim_id": "SAAS-002"},
+      {"id": "mql", "name": "MQL", "order": 2, "conversion_to_next": 0.5, "status": "assumed", "claim_id": "SAAS-003"},
+      {"id": "sql", "name": "SQL", "order": 3, "conversion_to_next": 0.25, "status": "assumed", "claim_id": "SAAS-004"},
+      {"id": "customers", "name": "New customers", "order": 4, "conversion_to_next": null, "status": "derived", "claim_id": "SAAS-001"}
+    ]
+  },
+  "acquisition_channels": [
+    {"id": "search", "name": "Paid search", "market": "North America", "entry_stage_id": "leads", "outcome_share": 0.4, "conversion_override": null, "paid_fraction": 1, "pricing_model": "per_input", "unit_cost": 80, "planned_spend": 70000, "status": "assumed", "claim_id": "SAAS-005"},
+    {"id": "linkedin", "name": "LinkedIn demand gen", "market": "North America", "entry_stage_id": "leads", "outcome_share": 0.3, "conversion_override": null, "paid_fraction": 1, "pricing_model": "per_input", "unit_cost": 140, "planned_spend": 90000, "status": "assumed", "claim_id": "SAAS-006"},
+    {"id": "content", "name": "Content and SEO", "market": "North America", "entry_stage_id": "leads", "outcome_share": 0.2, "conversion_override": null, "paid_fraction": 1, "pricing_model": "fixed", "unit_cost": 60000, "planned_spend": 60000, "status": "assumed", "claim_id": "SAAS-007"},
+    {"id": "events", "name": "Field events", "market": "North America", "entry_stage_id": "leads", "outcome_share": 0.1, "conversion_override": null, "paid_fraction": 1, "pricing_model": "fixed", "unit_cost": 40000, "planned_spend": 50000, "status": "assumed", "claim_id": "SAAS-008"}
+  ],
+  "budget_lines": [
+    {"id": "b01", "category": "Creative and landing pages", "period": "2027", "market": "North America", "amount": 30000, "status": "assumed", "claim_id": "SAAS-009"},
+    {"id": "b02", "category": "Marketing tooling and data", "period": "2027", "market": "North America", "amount": 20000, "status": "assumed", "claim_id": "SAAS-010"}
+  ],
+  "staffing": [
+    {"id": "s01", "role": "Demand generation team", "period": "2027", "fte_months": 24, "annual_loaded_cost": 90000, "status": "assumed", "claim_id": "SAAS-011"}
+  ],
+  "contingency": {
+    "mode": "percent_base",
+    "value": 0.15,
+    "included_in_base": false,
+    "authorized": false,
+    "triggers": ["Lead-to-MQL below 35%", "Blended CPL above USD 150"]
+  },
+  "evidence_register": [
+    {"claim_id": "SAAS-001", "claim": "New customer target", "value": 100, "unit": "customers", "source": "project-requirements.md", "status": "assumed", "owner": "CEO", "expiry": "gate-G1", "notes": "Synthetic test"},
+    {"claim_id": "SAAS-002", "claim": "Lead-to-MQL", "value": 0.4, "unit": "ratio", "source": "project-requirements.md", "status": "assumed", "owner": "Revenue Operations", "expiry": "pilot+30d", "notes": "Synthetic test"},
+    {"claim_id": "SAAS-011", "claim": "Loaded cost", "value": 90000, "unit": "USD/FTE/year", "source": "project-requirements.md", "status": "assumed", "owner": "Finance", "expiry": "gate-G1", "notes": "Synthetic test"}
+  ],
+  "risks": [
+    {"id": "R1", "severity": "high", "risk": "Funnel rates are not first-party validated in the new region.", "owner": "Revenue Operations", "response": "Run a 30-day pilot before scaling."},
+    {"id": "R2", "severity": "medium", "risk": "ACV is list value rather than net ARR.", "owner": "Finance", "response": "Add discount and churn bridge before investor use."}
+  ],
+  "approvals": {
+    "driver_lock_owner": "CMO and Finance",
+    "budget_decision_owner": "CEO",
+    "external_disclosure_owner": "Finance, Legal and CEO",
+    "gate_G1": true,
+    "gate_G2": false,
+    "gate_G3_external": false
+  }
+}
+

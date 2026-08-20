@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/project-marketing-budget-agent/project-budget-output.schema.json",
+  "title": "Reusable Project Marketing Budget Output",
+  "type": "object",
+  "required": ["schema_version", "project", "objective", "funnel", "channels", "budget", "scenarios", "contingency", "risks", "approvals", "status"],
+  "properties": {
+    "schema_version": {"const": "2.0"},
+    "project": {"type": "object", "required": ["id", "name", "archetype", "currency"]},
+    "objective": {"type": "object", "required": ["primary_metric", "target_value", "unit", "target_value_monetary"]},
+    "funnel": {"type": "array", "minItems": 1},
+    "channels": {"type": "array", "minItems": 1},
+    "budget": {"type": "object", "required": ["theoretical_acquisition", "operating_acquisition", "fixed_costs", "staffing", "base_operating_plan"]},
+    "scenarios": {"type": "array", "minItems": 3, "maxItems": 3},
+    "contingency": {"type": "object", "required": ["amount", "included_in_base", "authorized"]},
+    "risks": {"type": "array"},
+    "approvals": {"type": "object", "required": ["gate_G1", "gate_G2", "gate_G3_external"]},
+    "status": {"type": "string"}
+  },
+  "additionalProperties": false
+}
+

@@ -1,0 +1,51 @@
+{
+  "schema_version": "2.0",
+  "project": {
+    "id": "replace-with-project-id",
+    "name": "项目名称",
+    "archetype": "commerce",
+    "description": "由项目介绍抽取",
+    "requirements_summary": "由项目需求文档抽取",
+    "stage": "planning",
+    "period": {"start": "2026-01-01", "end": "2026-12-31"},
+    "currency": "USD",
+    "markets": [],
+    "brand": {"primary_color": "#C92424", "accent_color": "#FFD34F", "report_name": "Marketing Budget Decision Brief"},
+    "source_documents": [
+      {"role": "project_introduction", "path": "project-introduction.ext"},
+      {"role": "requirements", "path": "project-requirements.ext"}
+    ]
+  },
+  "objective": {
+    "primary_metric": "目标结果",
+    "target_value": 1,
+    "unit": "outcomes",
+    "value_per_outcome": null,
+    "baseline_value": null,
+    "claim_id": "CLM-001"
+  },
+  "funnel": {
+    "outcome_stage_id": "outcome",
+    "stages": [
+      {"id": "input", "name": "上游输入", "order": 1, "conversion_to_next": 0.1, "status": "assumed", "claim_id": "CLM-002"},
+      {"id": "outcome", "name": "目标结果", "order": 2, "conversion_to_next": null, "status": "derived", "claim_id": "CLM-001"}
+    ]
+  },
+  "acquisition_channels": [
+    {"id": "channel-1", "name": "渠道 1", "market": "All", "entry_stage_id": "input", "outcome_share": 1, "conversion_override": null, "paid_fraction": 1, "pricing_model": "per_input", "unit_cost": 1, "planned_spend": null, "status": "assumed", "claim_id": "CLM-003"}
+  ],
+  "budget_lines": [],
+  "staffing": [],
+  "contingency": {"mode": "percent_base", "value": 0.1, "included_in_base": false, "authorized": false, "triggers": []},
+  "evidence_register": [],
+  "risks": [],
+  "approvals": {
+    "driver_lock_owner": "Marketing and Finance",
+    "budget_decision_owner": "CEO or Budget Committee",
+    "external_disclosure_owner": "Finance, Legal and CEO",
+    "gate_G1": false,
+    "gate_G2": false,
+    "gate_G3_external": false
+  }
+}
+
